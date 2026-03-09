@@ -47,11 +47,13 @@ static ssize_t transiently_load_write(struct file *filp, const char __user *buf,
     size_t n = min(len, sizeof(kbuf) - 1);
     u64 addr;
 
-    if (copy_from_user(kbuf, buf, n))
+    if (copy_from_user(kbuf, buf, n)){
         return -EFAULT;
+    }
     kbuf[n] = '\0';
-    if (kstrtou64(kbuf, 0, &addr))
+    if (kstrtou64(kbuf, 0, &addr)){
         return -EINVAL;
+    }
 
     transiently_load(addr);
     return len;
@@ -100,8 +102,13 @@ static unsigned long virt_to_phys_k(void *addr)
 static ssize_t phys_addr_write(struct file *filp, const char __user *buf, size_t len, loff_t *off)
 {
     char kbuf[32]; size_t n = min(len, sizeof(kbuf)-1); u64 addr;
-    if (copy_from_user(kbuf, buf, n)) return -EFAULT; kbuf[n]='\0';
-    if (kstrtou64(kbuf, 0, &addr)) return -EINVAL;
+    if (copy_from_user(kbuf, buf, n)){
+        return -EFAULT;
+    }
+    kbuf[n]='\0';
+    if (kstrtou64(kbuf, 0, &addr)){
+        return -EINVAL;
+    }
     g_user_addr = (void *)addr;
 
     /* Ensure page fault / pin */
