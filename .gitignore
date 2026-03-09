@@ -1,0 +1,17 @@
+# C++ Compiled Binaries
+kaslr_break
+translation
+
+# Logs
+log.txt
+
+# Kernel Module Artifacts
+*.o
+*.ko
+*.mod.c
+*.mod.o
+*.mod
+Module.symvers
+modules.order
+.*.cmd
+.tmp_versions/
